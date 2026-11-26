@@ -9,7 +9,7 @@
           class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none min-w-0"
         >
           <div
-            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-700 via-indigo-700 to-amber-500 flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-sm shrink-0 group-hover:scale-105 transition"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-700 flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-sm shrink-0 group-hover:scale-105 transition"
           >
             UA
           </div>
@@ -25,7 +25,7 @@
               </span>
             </div>
             <p class="text-xs text-slate-500 hidden lg:block">
-              Interactive Grades 4–6 Bridge &amp; Reviewer
+              Interactive Grades 4–6 Bridge Reviewer
             </p>
           </div>
         </button>
@@ -76,7 +76,7 @@
             About CEP
           </button>
 
-          <!-- XP Pill (Visible across Phone, Tablet & Laptop) -->
+          <!-- XP Pill -->
           <div
             class="flex items-center gap-1.5 pl-2 sm:pl-3 border-l border-slate-200"
             title="Experience Points earned from study checks, flashcards, and quizzes"
@@ -95,62 +95,74 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
       <!-- ==================== DASHBOARD VIEW ==================== -->
       <div v-if="activeView === 'dashboard'" class="space-y-6 sm:space-y-8">
-        <!-- Hero & Mastery Banner (1 col phone, 12-col split tablet & laptop) -->
+        <!-- Solid Color Hero & Mastery Banner -->
         <section
-          class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-900 text-white p-5 sm:p-7 lg:p-8 shadow-lg"
+          class="rounded-2xl bg-indigo-950 text-white p-5 sm:p-7 lg:p-8 shadow-lg"
         >
-          <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
             <div class="md:col-span-7 lg:col-span-8 space-y-3">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] sm:text-xs font-semibold">
-                <span>🇵🇭 DepEd &amp; EDCOM 2 Aligned Bridge Program</span>
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-900 border border-indigo-800 text-amber-300 text-[11px] sm:text-xs font-semibold"
+              >
+                <!-- Inline Philippine Flag SVG -->
+                <svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 36 24" aria-hidden="true">
+                  <rect width="36" height="12" fill="#0038A8" />
+                  <rect y="12" width="36" height="12" fill="#CE1126" />
+                  <polygon points="0,0 18,12 0,24" fill="#FFFFFF" />
+                  <circle cx="6.2" cy="12" r="2.3" fill="#FCD116" />
+                  <circle cx="2.2" cy="4.2" r="1" fill="#FCD116" />
+                  <circle cx="2.2" cy="19.8" r="1" fill="#FCD116" />
+                  <circle cx="13.5" cy="12" r="1" fill="#FCD116" />
+                </svg>
+                <span>DepEd &amp; EDCOM 2 Aligned Bridge Program</span>
               </div>
               <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
                 Step into Grade 7 Ready &amp; Confident.
               </h1>
-              <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+              <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
                 Master essential Grades 4–6 competencies in <strong>English</strong>,
                 <strong>Mathematics</strong>, <strong>Science</strong>, and <strong>Filipino</strong>
-                through interactive study guides, 3D flip flashcards, and instant-feedback NAT quizzes.
+                through interactive study guides, 3D flip flashcards, and instant-feedback quizzes.
               </p>
               <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   @click="startMixedChallenge"
                   class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-sm shadow transition flex items-center justify-center gap-2"
                 >
-                  <span>🎯 Quick Mixed NAT Challenge</span>
+                  <span>🎯 Quick Mixed Challenge</span>
                 </button>
                 <button
                   @click="activeView = 'transition'"
-                  class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+                  class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 border border-indigo-800 active:scale-[0.99] text-white font-semibold text-sm transition flex items-center justify-center gap-2"
                 >
-                  <span>📅 4-Week Jumpstart Schedule</span>
+                  <span>📅 View 4-Week Jumpstart Schedule</span>
                 </button>
               </div>
             </div>
 
-            <!-- Overall Progress Card -->
-            <div class="md:col-span-5 lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+            <!-- Solid Overall Progress Card -->
+            <div class="md:col-span-5 lg:col-span-4 bg-indigo-900 border border-indigo-800 rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-200">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">
                   Overall Readiness
                 </span>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-950 text-amber-300">
                   ⚡ {{ state.xp }} XP
                 </span>
               </div>
               <div class="flex items-end justify-between gap-2">
                 <div class="text-3xl sm:text-4xl font-extrabold">{{ overallMasteryPercent }}%</div>
-                <div class="text-xs text-blue-200 text-right">
+                <div class="text-xs text-indigo-200 text-right">
                   {{ totalMasteredTopics }} / {{ totalTopicsCount }} Topics Mastered
                 </div>
               </div>
-              <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+              <div class="w-full h-3 bg-indigo-950 rounded-full overflow-hidden">
                 <div
-                  class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full transition-all duration-500"
+                  class="h-full bg-amber-400 rounded-full transition-all duration-500"
                   :style="{ width: overallMasteryPercent + '%' }"
                 ></div>
               </div>
-              <div class="flex items-center justify-between text-xs text-blue-200 pt-1">
+              <div class="flex items-center justify-between text-xs text-indigo-200 pt-1">
                 <span>Badges Unlocked: {{ unlockedBadgesCount }} / 4</span>
                 <button
                   @click="resetProgress"
@@ -163,7 +175,7 @@
           </div>
         </section>
 
-        <!-- Unlockable Badges Bar (2 cols phone, 4 cols tablet & laptop) -->
+        <!-- Unlockable Badges Bar -->
         <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3.5 sm:mb-4">
             <div>
@@ -180,7 +192,7 @@
               :class="[
                 'rounded-xl border p-3 sm:p-3.5 flex items-center gap-2.5 sm:gap-3 transition',
                 isBadgeUnlocked(subj.id)
-                  ? 'bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-300 shadow-sm'
+                  ? 'bg-amber-50 border-amber-300 shadow-sm'
                   : 'bg-slate-50 border-slate-200 opacity-70'
               ]"
             >
@@ -204,10 +216,10 @@
           </div>
         </section>
 
-        <!-- 4 Core Subject Cards (1 col phone, 2 cols tablet & laptop) -->
+        <!-- 4 Core Subject Cards -->
         <section class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Core NAT Review Subjects</h2>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Core Review Subjects</h2>
             <span class="text-xs font-medium text-slate-500">Choose a subject &amp; learning mode</span>
           </div>
 
@@ -215,45 +227,68 @@
             <div
               v-for="subj in subjects"
               :key="subj.id"
-              class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5"
+              class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col"
             >
+              <!-- Top Content (Header + Description) -->
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <!-- Subject Icon or Philippine Flag SVG -->
                     <div
                       :class="[
                         'w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0',
                         subj.iconBg
                       ]"
                     >
-                      {{ subj.icon }}
+                      <svg
+                        v-if="subj.isPhFlag"
+                        class="w-7 h-5 rounded-[3px] shadow-xs"
+                        viewBox="0 0 36 24"
+                        aria-label="Philippine Flag"
+                      >
+                        <rect width="36" height="12" fill="#0038A8" />
+                        <rect y="12" width="36" height="12" fill="#CE1126" />
+                        <polygon points="0,0 18,12 0,24" fill="#FFFFFF" />
+                        <circle cx="6.2" cy="12" r="2.3" fill="#FCD116" />
+                        <circle cx="2.2" cy="4.2" r="1" fill="#FCD116" />
+                        <circle cx="2.2" cy="19.8" r="1" fill="#FCD116" />
+                        <circle cx="13.5" cy="12" r="1" fill="#FCD116" />
+                      </svg>
+                      <span v-else>{{ subj.icon }}</span>
                     </div>
+
                     <div class="min-w-0">
-                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">
+                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                         {{ subj.title }}
                       </h3>
-                      <p class="text-xs text-slate-500 line-clamp-1">{{ subj.subtitle }}</p>
+                      <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
+                        {{ subj.subtitle }}
+                      </p>
                     </div>
                   </div>
+
+                  <!-- Single-line Consistent Mastery Pill -->
                   <span
                     :class="[
-                      'text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full shrink-0',
+                      'text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap shrink-0',
                       subj.pillClass
                     ]"
                   >
-                    {{ getSubjectMastery(subj.id) }}%
+                    {{ getSubjectMastery(subj.id) }}% Mastered
                   </span>
                 </div>
 
                 <p class="text-sm text-slate-600 leading-relaxed">
                   {{ subj.description }}
                 </p>
+              </div>
 
-                <!-- Progress Bar -->
+              <!-- Bottom Content (Consistent Spacing for Progress + Buttons) -->
+              <div class="mt-auto pt-4 space-y-3.5">
                 <div class="space-y-1.5">
                   <div class="flex justify-between text-xs text-slate-500 font-medium">
                     <span>
-                      {{ getMasteredTopicCount(subj.id) }} of {{ subj.topics.length }} lessons
+                      {{ getMasteredTopicCount(subj.id) }} of {{ subj.topics.length }} lessons completed
                     </span>
                     <span v-if="state.quizHighScores[subj.id] !== undefined">
                       Best Quiz: {{ state.quizHighScores[subj.id] }}/{{ subj.quiz.length }}
@@ -266,28 +301,28 @@
                     ></div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Quick Mode Action Buttons -->
-              <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100">
-                <button
-                  @click="openSubject(subj.id, 'guide')"
-                  class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 active:scale-[0.98] text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
-                >
-                  <span>📖 Study</span>
-                </button>
-                <button
-                  @click="openSubject(subj.id, 'flashcards')"
-                  class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-800 active:scale-[0.98] text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
-                >
-                  <span>🗂️ Cards</span>
-                </button>
-                <button
-                  @click="openSubject(subj.id, 'quiz')"
-                  class="px-2.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
-                >
-                  <span>✍️ Quiz</span>
-                </button>
+                <!-- Quick Mode Action Buttons -->
+                <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100">
+                  <button
+                    @click="openSubject(subj.id, 'guide')"
+                    class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 active:scale-[0.98] text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
+                  >
+                    <span>📖 Study</span>
+                  </button>
+                  <button
+                    @click="openSubject(subj.id, 'flashcards')"
+                    class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-800 active:scale-[0.98] text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
+                  >
+                    <span>🗂️ Cards</span>
+                  </button>
+                  <button
+                    @click="openSubject(subj.id, 'quiz')"
+                    class="px-2.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
+                  >
+                    <span>✍️ Quiz</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -306,20 +341,32 @@
               <span>← Back to All Subjects</span>
             </button>
 
-            <!-- Subject Quick Switcher (Even 4-col bar on phone, inline pills on tablet/laptop) -->
+            <!-- Subject Quick Switcher -->
             <div class="grid grid-cols-4 sm:flex gap-1.5 w-full sm:w-auto">
               <button
                 v-for="s in subjects"
                 :key="s.id"
                 @click="openSubject(s.id, activeMode)"
                 :class="[
-                  'px-2 sm:px-3 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-center truncate',
+                  'px-2 sm:px-3 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1.5 truncate',
                   s.id === currentSubject.id
                     ? 'bg-slate-900 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 ]"
               >
-                {{ s.icon }} {{ s.shortTitle }}
+                <svg
+                  v-if="s.isPhFlag"
+                  class="w-3.5 h-2.5 rounded-[2px] shrink-0"
+                  viewBox="0 0 36 24"
+                  aria-hidden="true"
+                >
+                  <rect width="36" height="12" fill="#0038A8" />
+                  <rect y="12" width="36" height="12" fill="#CE1126" />
+                  <polygon points="0,0 18,12 0,24" fill="#FFFFFF" />
+                  <circle cx="6.2" cy="12" r="2.3" fill="#FCD116" />
+                </svg>
+                <span v-else>{{ s.icon }}</span>
+                <span>{{ s.shortTitle }}</span>
               </button>
             </div>
           </div>
@@ -332,7 +379,21 @@
                   currentSubject.iconBg
                 ]"
               >
-                {{ currentSubject.icon }}
+                <svg
+                  v-if="currentSubject.isPhFlag"
+                  class="w-8 h-6 rounded-[3px] shadow-xs"
+                  viewBox="0 0 36 24"
+                  aria-label="Philippine Flag"
+                >
+                  <rect width="36" height="12" fill="#0038A8" />
+                  <rect y="12" width="36" height="12" fill="#CE1126" />
+                  <polygon points="0,0 18,12 0,24" fill="#FFFFFF" />
+                  <circle cx="6.2" cy="12" r="2.3" fill="#FCD116" />
+                  <circle cx="2.2" cy="4.2" r="1" fill="#FCD116" />
+                  <circle cx="2.2" cy="19.8" r="1" fill="#FCD116" />
+                  <circle cx="13.5" cy="12" r="1" fill="#FCD116" />
+                </svg>
+                <span v-else>{{ currentSubject.icon }}</span>
               </div>
               <div class="min-w-0">
                 <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -342,7 +403,7 @@
               </div>
             </div>
 
-            <!-- Mode Selector Tabs (Full width 3-col on phone/tablet, auto width on desktop) -->
+            <!-- Mode Selector Tabs -->
             <div class="grid grid-cols-3 lg:inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 w-full lg:w-auto">
               <button
                 @click="switchMode('guide')"
@@ -596,13 +657,13 @@
 
               <!-- Back Face -->
               <div
-                class="flip-card-face flip-card-back bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-3xl p-5 sm:p-8 shadow-md flex flex-col justify-between overflow-y-auto"
+                class="flip-card-face flip-card-back bg-indigo-950 text-white rounded-3xl p-5 sm:p-8 shadow-md flex flex-col justify-between overflow-y-auto"
               >
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
                     Answer &amp; Example
                   </span>
-                  <span class="text-[11px] sm:text-xs text-blue-200">Tap to flip back ↺</span>
+                  <span class="text-[11px] sm:text-xs text-indigo-200">Tap to flip back ↺</span>
                 </div>
                 <div class="space-y-3 my-auto py-3">
                   <p class="text-sm sm:text-lg font-bold leading-relaxed">
@@ -610,19 +671,19 @@
                   </p>
                   <div
                     v-if="currentFlashcard.example"
-                    class="p-3 rounded-xl bg-white/10 text-xs sm:text-sm text-blue-100 leading-relaxed"
+                    class="p-3 rounded-xl bg-indigo-900 border border-indigo-800 text-xs sm:text-sm text-indigo-100 leading-relaxed"
                   >
                     <strong>Example:</strong> {{ currentFlashcard.example }}
                   </div>
                 </div>
-                <div class="text-center text-[11px] sm:text-xs text-blue-200">
+                <div class="text-center text-[11px] sm:text-xs text-indigo-200">
                   Rate your recall below
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Flashcard Controls (Recall buttons first on mobile, 4-col bar on tablet/laptop) -->
+          <!-- Flashcard Controls -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button
               @click="prevCard"
@@ -831,7 +892,7 @@
         </div>
       </div>
 
-      <!-- ==================== MIXED NAT CHALLENGE VIEW ==================== -->
+      <!-- ==================== MIXED CHALLENGE VIEW ==================== -->
       <div v-else-if="activeView === 'mixed'" class="max-w-3xl mx-auto space-y-5 sm:space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <button
@@ -841,7 +902,7 @@
             ← Back to Dashboard
           </button>
           <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900">
-            🎯 Mixed NAT Diagnostic Challenge
+            🎯 Mixed Diagnostic Challenge
           </span>
         </div>
 
@@ -951,7 +1012,7 @@
           class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6 text-center"
         >
           <div class="text-5xl">🎯</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Mixed NAT Challenge Complete!</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Mixed Diagnostic Challenge Complete!</h2>
           <p class="text-base text-slate-600">
             Final Score:
             <strong class="text-indigo-700">
@@ -991,7 +1052,7 @@
           </p>
         </div>
 
-        <!-- 4-Week Schedule Grid (1 col phone, 2 cols tablet & laptop) -->
+        <!-- 4-Week Schedule Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             v-for="week in jumpstartWeeks"
@@ -1092,7 +1153,7 @@
           ]"
         >
           <span class="text-base">🎯</span>
-          <span>Mixed NAT</span>
+          <span>Mixed Quiz</span>
         </button>
         <button
           @click="activeView = 'transition'"
@@ -1212,7 +1273,7 @@ const subjects = [
   {
     id: 'english',
     shortTitle: 'English',
-    title: 'English NAT Reviewer',
+    title: 'English Reviewer',
     subtitle: 'Grammar, Reading Comprehension & Vocabulary',
     icon: '📘',
     iconBg: 'bg-blue-100 text-blue-700',
@@ -1316,7 +1377,7 @@ const subjects = [
           }
         ],
         bridgeTip:
-          'When answering NAT reading passages, underline the topic sentence first and look for clue words around unfamiliar vocabulary.',
+          'When answering reading comprehension passages, underline the topic sentence first and look for clue words around unfamiliar vocabulary.',
         quickCheck: {
           question:
             '"Despite the torrential rain that flooded the streets, Maya trudged onward, determined not to miss her first day." What does "torrential" most likely mean?',
@@ -1394,7 +1455,7 @@ const subjects = [
         tag: 'Figurative Language',
         front: 'What does the idiom "burn the midnight oil" mean?',
         back: 'To stay up late at night studying or working hard.',
-        example: 'She burned the midnight oil to prepare for the NAT.'
+        example: 'She burned the midnight oil to prepare for her exams.'
       }
     ],
     quiz: [
@@ -1466,7 +1527,7 @@ const subjects = [
   {
     id: 'math',
     shortTitle: 'Math',
-    title: 'Mathematics NAT Reviewer',
+    title: 'Mathematics Reviewer',
     subtitle: 'Number Sense, Ratios, Geometry, Statistics & Algebra',
     icon: '📐',
     iconBg: 'bg-amber-100 text-amber-800',
@@ -1680,7 +1741,7 @@ const subjects = [
   {
     id: 'science',
     shortTitle: 'Science',
-    title: 'Science NAT Reviewer',
+    title: 'Science Reviewer',
     subtitle: 'Life Science, Physical Science, Earth Science & Scientific Method',
     icon: '🔬',
     iconBg: 'bg-emerald-100 text-emerald-700',
@@ -1931,9 +1992,10 @@ const subjects = [
   {
     id: 'filipino',
     shortTitle: 'Filipino',
-    title: 'Filipino NAT Reviewer',
+    title: 'Filipino Reviewer',
     subtitle: 'Gramatika, Bahagi ng Pananalita at Kayarian ng Pangungusap',
-    icon: '🇵🇭',
+    icon: 'PH',
+    isPhFlag: true,
     iconBg: 'bg-rose-100 text-rose-700',
     pillClass: 'bg-rose-50 text-rose-700 border border-rose-200',
     barClass: 'bg-rose-600',
@@ -1992,7 +2054,7 @@ const subjects = [
           }
         ],
         bridgeTip:
-          'Madalas itanong sa NAT ang pagtukoy sa tamang aspekto ng pandiwa batay sa mga pahiwatig na oras tulad ng "kahapon", "kasalukuyan", at "bukas".',
+          'Madalas itanong sa pagsusulit ang pagtukoy sa tamang aspekto ng pandiwa batay sa mga pahiwatig na oras tulad ng "kahapon", "kasalukuyan", at "bukas".',
         quickCheck: {
           question:
             'Piliin ang tamang pandiwa: "_____ nang mabuti si Marco kagabi para sa kanyang pagsusulit."',
@@ -2190,7 +2252,7 @@ const jumpstartWeeks = [
     focus: 'Geometry, Data & Full Grade 7 Readiness Synthesis',
     activities: [
       'Days 1–2: Perimeter, area, volume, mean/median/mode, and algebraic patterns.',
-      'Days 3–4: Mixed cross-subject NAT practice & flashcard rapid recall.',
+      'Days 3–4: Mixed cross-subject practice & flashcard rapid recall.',
       'Day 5: Goal-setting reflection & transition orientation for Grade 7 subjects.'
     ]
   }
@@ -2224,7 +2286,7 @@ const readinessChecklist = [
   },
   {
     id: 'chk-mixed',
-    title: 'Pass a Quick Mixed NAT Challenge',
+    title: 'Pass a Quick Mixed Challenge',
     desc: 'Test your cross-subject retention using the mixed diagnostic quiz.'
   }
 ]
