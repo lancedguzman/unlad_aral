@@ -1,71 +1,88 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+  <div class="min-h-screen flex flex-col bg-slate-50 text-slate-800 overflow-x-hidden pb-20 md:pb-0">
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
         <button
           @click="goHome"
-          class="flex items-center gap-3 text-left group focus:outline-none"
+          class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none min-w-0"
         >
           <div
-            class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 via-indigo-700 to-amber-500 flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:scale-105 transition"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-700 via-indigo-700 to-amber-500 flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-sm shrink-0 group-hover:scale-105 transition"
           >
             UA
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg">
+              <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg truncate">
                 Unlad Aral
               </span>
               <span
-                class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"
+                class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0"
               >
                 Grade 7 Jumpstart Kit
               </span>
             </div>
-            <p class="text-xs text-slate-500 hidden sm:block">
-              Interactive Grades 4–6 Bridge &amp; NAT Reviewer
+            <p class="text-xs text-slate-500 hidden lg:block">
+              Interactive Grades 4–6 Bridge &amp; Reviewer
             </p>
           </div>
         </button>
 
-        <!-- Nav Pills & Stats -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button
-            @click="activeView = 'dashboard'"
-            :class="[
-              'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition',
-              activeView === 'dashboard'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-100'
-            ]"
-          >
-            Home
-          </button>
-          <button
-            @click="activeView = 'transition'"
-            :class="[
-              'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition',
-              activeView === 'transition'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-100'
-            ]"
-          >
-            G7 Jumpstart Plan
-          </button>
+        <!-- Tablet & Laptop Nav + Mobile XP/About -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Desktop/Tablet Links -->
+          <nav class="hidden md:flex items-center gap-1.5">
+            <button
+              @click="activeView = 'dashboard'"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-sm font-semibold transition',
+                activeView === 'dashboard'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-100'
+              ]"
+            >
+              Home
+            </button>
+            <button
+              @click="openSubject(currentSubjectId, activeMode)"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-sm font-semibold transition',
+                activeView === 'subject'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-100'
+              ]"
+            >
+              Subjects
+            </button>
+            <button
+              @click="activeView = 'transition'"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-sm font-semibold transition',
+                activeView === 'transition'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-100'
+              ]"
+            >
+              G7 Jumpstart Plan
+            </button>
+          </nav>
+
           <button
             @click="showAboutModal = true"
-            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition"
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition"
           >
             About CEP
           </button>
 
+          <!-- XP Pill (Visible across Phone, Tablet & Laptop) -->
           <div
-            class="hidden md:flex items-center gap-2 pl-3 border-l border-slate-200"
+            class="flex items-center gap-1.5 pl-2 sm:pl-3 border-l border-slate-200"
             title="Experience Points earned from study checks, flashcards, and quizzes"
           >
             <span
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold whitespace-nowrap"
             >
               ⚡ {{ state.xp }} XP
             </span>
@@ -75,19 +92,19 @@
     </header>
 
     <!-- Main Content Area -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
       <!-- ==================== DASHBOARD VIEW ==================== -->
-      <div v-if="activeView === 'dashboard'" class="space-y-8">
-        <!-- Hero & Mastery Banner -->
+      <div v-if="activeView === 'dashboard'" class="space-y-6 sm:space-y-8">
+        <!-- Hero & Mastery Banner (1 col phone, 12-col split tablet & laptop) -->
         <section
-          class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-900 text-white p-6 sm:p-8 shadow-lg"
+          class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-900 text-white p-5 sm:p-7 lg:p-8 shadow-lg"
         >
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-            <div class="lg:col-span-2 space-y-3">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold">
+          <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
+            <div class="md:col-span-7 lg:col-span-8 space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] sm:text-xs font-semibold">
                 <span>🇵🇭 DepEd &amp; EDCOM 2 Aligned Bridge Program</span>
               </div>
-              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
                 Step into Grade 7 Ready &amp; Confident.
               </h1>
               <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
@@ -95,24 +112,24 @@
                 <strong>Mathematics</strong>, <strong>Science</strong>, and <strong>Filipino</strong>
                 through interactive study guides, 3D flip flashcards, and instant-feedback NAT quizzes.
               </p>
-              <div class="pt-2 flex flex-wrap items-center gap-3">
+              <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   @click="startMixedChallenge"
-                  class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow transition flex items-center gap-2"
+                  class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-sm shadow transition flex items-center justify-center gap-2"
                 >
                   <span>🎯 Quick Mixed NAT Challenge</span>
                 </button>
                 <button
                   @click="activeView = 'transition'"
-                  class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition"
+                  class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] text-white font-semibold text-sm transition flex items-center justify-center gap-2"
                 >
-                  📅 View 4-Week Jumpstart Schedule
+                  <span>📅 4-Week Jumpstart Schedule</span>
                 </button>
               </div>
             </div>
 
             <!-- Overall Progress Card -->
-            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4">
+            <div class="md:col-span-5 lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-blue-200">
                   Overall Readiness
@@ -121,9 +138,9 @@
                   ⚡ {{ state.xp }} XP
                 </span>
               </div>
-              <div class="flex items-end justify-between">
-                <div class="text-4xl font-extrabold">{{ overallMasteryPercent }}%</div>
-                <div class="text-xs text-blue-200">
+              <div class="flex items-end justify-between gap-2">
+                <div class="text-3xl sm:text-4xl font-extrabold">{{ overallMasteryPercent }}%</div>
+                <div class="text-xs text-blue-200 text-right">
                   {{ totalMasteredTopics }} / {{ totalTopicsCount }} Topics Mastered
                 </div>
               </div>
@@ -137,7 +154,7 @@
                 <span>Badges Unlocked: {{ unlockedBadgesCount }} / 4</span>
                 <button
                   @click="resetProgress"
-                  class="underline hover:text-white transition"
+                  class="underline hover:text-white transition py-1"
                 >
                   Reset
                 </button>
@@ -146,30 +163,30 @@
           </div>
         </section>
 
-        <!-- Unlockable Badges Bar -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <!-- Unlockable Badges Bar (2 cols phone, 4 cols tablet & laptop) -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3.5 sm:mb-4">
             <div>
               <h2 class="text-base font-bold text-slate-900">🏆 Subject Mastery Badges</h2>
               <p class="text-xs text-slate-500">
-                Master all topics and pass the quiz in each subject to unlock its badge.
+                Master all topics and score at least 4/6 on the quiz in each subject to unlock its badge.
               </p>
             </div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
             <div
               v-for="subj in subjects"
               :key="subj.id + '-badge'"
               :class="[
-                'rounded-xl border p-3.5 flex items-center gap-3 transition',
+                'rounded-xl border p-3 sm:p-3.5 flex items-center gap-2.5 sm:gap-3 transition',
                 isBadgeUnlocked(subj.id)
                   ? 'bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-300 shadow-sm'
-                  : 'bg-slate-50 border-slate-200 opacity-65'
+                  : 'bg-slate-50 border-slate-200 opacity-70'
               ]"
             >
               <div
                 :class="[
-                  'w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0',
+                  'w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-lg sm:text-xl shrink-0',
                   isBadgeUnlocked(subj.id) ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-500'
                 ]"
               >
@@ -180,49 +197,51 @@
                   {{ subj.badgeName }}
                 </div>
                 <div class="text-[11px] text-slate-500 truncate">
-                  {{ isBadgeUnlocked(subj.id) ? 'Unlocked!' : subj.title }}
+                  {{ isBadgeUnlocked(subj.id) ? 'Unlocked!' : subj.shortTitle }}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- 4 Core Subject Cards -->
+        <!-- 4 Core Subject Cards (1 col phone, 2 cols tablet & laptop) -->
         <section class="space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xl font-extrabold text-slate-900">Core NAT Review Subjects</h2>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Core NAT Review Subjects</h2>
             <span class="text-xs font-medium text-slate-500">Choose a subject &amp; learning mode</span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <div
               v-for="subj in subjects"
               :key="subj.id"
-              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5"
+              class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5"
             >
               <div class="space-y-3">
-                <div class="flex items-start justify-between gap-4">
-                  <div class="flex items-center gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
                     <div
                       :class="[
-                        'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-bold',
+                        'w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0',
                         subj.iconBg
                       ]"
                     >
                       {{ subj.icon }}
                     </div>
-                    <div>
-                      <h3 class="text-lg font-extrabold text-slate-900">{{ subj.title }}</h3>
-                      <p class="text-xs text-slate-500">{{ subj.subtitle }}</p>
+                    <div class="min-w-0">
+                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">
+                        {{ subj.title }}
+                      </h3>
+                      <p class="text-xs text-slate-500 line-clamp-1">{{ subj.subtitle }}</p>
                     </div>
                   </div>
                   <span
                     :class="[
-                      'text-xs font-bold px-2.5 py-1 rounded-full',
+                      'text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full shrink-0',
                       subj.pillClass
                     ]"
                   >
-                    {{ getSubjectMastery(subj.id) }}% Mastered
+                    {{ getSubjectMastery(subj.id) }}%
                   </span>
                 </div>
 
@@ -234,7 +253,7 @@
                 <div class="space-y-1.5">
                   <div class="flex justify-between text-xs text-slate-500 font-medium">
                     <span>
-                      {{ getMasteredTopicCount(subj.id) }} of {{ subj.topics.length }} lessons completed
+                      {{ getMasteredTopicCount(subj.id) }} of {{ subj.topics.length }} lessons
                     </span>
                     <span v-if="state.quizHighScores[subj.id] !== undefined">
                       Best Quiz: {{ state.quizHighScores[subj.id] }}/{{ subj.quiz.length }}
@@ -250,22 +269,22 @@
               </div>
 
               <!-- Quick Mode Action Buttons -->
-              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+              <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100">
                 <button
                   @click="openSubject(subj.id, 'guide')"
-                  class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
+                  class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 active:scale-[0.98] text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
                 >
                   <span>📖 Study</span>
                 </button>
                 <button
                   @click="openSubject(subj.id, 'flashcards')"
-                  class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-800 text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
+                  class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-800 active:scale-[0.98] text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
                 >
                   <span>🗂️ Cards</span>
                 </button>
                 <button
                   @click="openSubject(subj.id, 'quiz')"
-                  class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
+                  class="px-2.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <span>✍️ Quiz</span>
                 </button>
@@ -276,27 +295,27 @@
       </div>
 
       <!-- ==================== SUBJECT WORKSPACE VIEW ==================== -->
-      <div v-else-if="activeView === 'subject' && currentSubject" class="space-y-6">
+      <div v-else-if="activeView === 'subject' && currentSubject" class="space-y-5 sm:space-y-6">
         <!-- Breadcrumb & Subject Header -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <button
               @click="goHome"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 self-start py-1"
             >
               <span>← Back to All Subjects</span>
             </button>
 
-            <!-- Subject Quick Switcher -->
-            <div class="flex flex-wrap gap-1.5">
+            <!-- Subject Quick Switcher (Even 4-col bar on phone, inline pills on tablet/laptop) -->
+            <div class="grid grid-cols-4 sm:flex gap-1.5 w-full sm:w-auto">
               <button
                 v-for="s in subjects"
                 :key="s.id"
                 @click="openSubject(s.id, activeMode)"
                 :class="[
-                  'px-2.5 py-1 rounded-lg text-xs font-bold transition',
+                  'px-2 sm:px-3 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-center truncate',
                   s.id === currentSubject.id
-                    ? 'bg-slate-900 text-white'
+                    ? 'bg-slate-900 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 ]"
               >
@@ -305,56 +324,58 @@
             </div>
           </div>
 
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 sm:gap-4">
               <div
                 :class="[
-                  'w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0',
+                  'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shrink-0',
                   currentSubject.iconBg
                 ]"
               >
                 {{ currentSubject.icon }}
               </div>
-              <div>
-                <h1 class="text-2xl font-extrabold text-slate-900">{{ currentSubject.title }}</h1>
-                <p class="text-sm text-slate-500">{{ currentSubject.subtitle }}</p>
+              <div class="min-w-0">
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  {{ currentSubject.title }}
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500">{{ currentSubject.subtitle }}</p>
               </div>
             </div>
 
-            <!-- Mode Selector Tabs -->
-            <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start">
+            <!-- Mode Selector Tabs (Full width 3-col on phone/tablet, auto width on desktop) -->
+            <div class="grid grid-cols-3 lg:inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 w-full lg:w-auto">
               <button
                 @click="switchMode('guide')"
                 :class="[
-                  'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition',
+                  'px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition text-center',
                   activeMode === 'guide'
                     ? 'bg-white text-indigo-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 ]"
               >
-                📖 Study Guide
+                📖 <span class="hidden sm:inline">Study </span>Guide
               </button>
               <button
                 @click="switchMode('flashcards')"
                 :class="[
-                  'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition',
+                  'px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition text-center',
                   activeMode === 'flashcards'
                     ? 'bg-white text-indigo-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 ]"
               >
-                🗂️ Flashcards ({{ currentSubject.flashcards.length }})
+                🗂️ Cards ({{ currentSubject.flashcards.length }})
               </button>
               <button
                 @click="switchMode('quiz')"
                 :class="[
-                  'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition',
+                  'px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition text-center',
                   activeMode === 'quiz'
                     ? 'bg-white text-indigo-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 ]"
               >
-                ✍️ Practice Quiz ({{ currentSubject.quiz.length }})
+                ✍️ Quiz ({{ currentSubject.quiz.length }})
               </button>
             </div>
           </div>
@@ -362,15 +383,14 @@
 
         <!-- MODE 1: INTERACTIVE STUDY GUIDE -->
         <div v-if="activeMode === 'guide'" class="space-y-4">
-          <!-- Study Tip Callout if present -->
           <div
             v-if="currentSubject.studyStrategy"
             class="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-5 flex items-start gap-3"
           >
-            <span class="text-xl">💡</span>
+            <span class="text-xl shrink-0">💡</span>
             <div>
               <h3 class="text-sm font-extrabold text-amber-900">Recommended Study Strategy</h3>
-              <p class="text-sm text-amber-800 mt-0.5 leading-relaxed">
+              <p class="text-xs sm:text-sm text-amber-800 mt-0.5 leading-relaxed">
                 {{ currentSubject.studyStrategy }}
               </p>
             </div>
@@ -384,9 +404,9 @@
           >
             <button
               @click="toggleTopicExpand(topic.id)"
-              class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 transition"
+              class="w-full px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition"
             >
-              <div class="flex items-center gap-3">
+              <div class="flex items-center gap-3 min-w-0">
                 <span
                   :class="[
                     'w-8 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0',
@@ -397,23 +417,23 @@
                 >
                   {{ state.masteredTopics[topic.id] ? '✓' : idx + 1 }}
                 </span>
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-indigo-600 truncate">
                     {{ topic.category }}
                   </span>
-                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                  <h3 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug">
                     {{ topic.title }}
                   </h3>
                 </div>
               </div>
-              <div class="flex items-center gap-3 shrink-0">
+              <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <span
                   v-if="state.masteredTopics[topic.id]"
                   class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200"
                 >
                   Mastered
                 </span>
-                <span class="text-slate-400 text-lg font-bold">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 text-base font-bold">
                   {{ expandedTopics[topic.id] ? '−' : '+' }}
                 </span>
               </div>
@@ -421,7 +441,7 @@
 
             <div
               v-if="expandedTopics[topic.id]"
-              class="px-5 pb-6 pt-2 border-t border-slate-100 space-y-5"
+              class="px-4 sm:px-5 pb-5 sm:pb-6 pt-3 border-t border-slate-100 space-y-4 sm:space-y-5"
             >
               <p class="text-sm text-slate-700 leading-relaxed">
                 {{ topic.summary }}
@@ -432,7 +452,7 @@
                 <div
                   v-for="(point, pIdx) in topic.keyPoints"
                   :key="pIdx"
-                  class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1"
+                  class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1"
                 >
                   <div class="text-xs font-extrabold text-slate-900">{{ point.label }}</div>
                   <div class="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -442,14 +462,14 @@
               </div>
 
               <!-- Grade 6 to 7 Bridge Note -->
-              <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-indigo-900">
+              <div class="p-3.5 sm:p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-indigo-900 leading-relaxed">
                 <strong class="font-bold">🌉 Grade 6 → Grade 7 Bridge Tip:</strong>
                 {{ topic.bridgeTip }}
               </div>
 
               <!-- Embedded Mini Quick Check -->
               <div class="p-4 rounded-xl bg-slate-900 text-white space-y-3">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
                     ⚡ Quick Check
                   </span>
@@ -465,18 +485,18 @@
                     {{
                       quickCheckAnswers[topic.id] === topic.quickCheck.answer
                         ? 'Correct! +15 XP'
-                        : 'Try reviewing the explanation below'
+                        : 'Review the explanation below'
                     }}
                   </span>
                 </div>
-                <p class="text-sm font-semibold">{{ topic.quickCheck.question }}</p>
+                <p class="text-sm font-semibold leading-snug">{{ topic.quickCheck.question }}</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
                     v-for="(opt, oIdx) in topic.quickCheck.options"
                     :key="oIdx"
                     @click="answerQuickCheck(topic, oIdx)"
                     :class="[
-                      'px-3.5 py-2.5 rounded-lg text-left text-xs sm:text-sm font-medium border transition',
+                      'px-3.5 py-3 sm:py-2.5 rounded-lg text-left text-xs sm:text-sm font-medium border transition',
                       quickCheckAnswers[topic.id] === undefined
                         ? 'bg-white/10 border-white/15 hover:bg-white/20 text-white'
                         : oIdx === topic.quickCheck.answer
@@ -491,21 +511,21 @@
                 </div>
                 <p
                   v-if="quickCheckAnswers[topic.id] !== undefined"
-                  class="text-xs text-slate-300 bg-white/10 p-3 rounded-lg"
+                  class="text-xs text-slate-300 bg-white/10 p-3 rounded-lg leading-relaxed"
                 >
                   <strong>Explanation:</strong> {{ topic.quickCheck.explanation }}
                 </p>
               </div>
 
               <!-- Mark as Mastered Action -->
-              <div class="flex items-center justify-between pt-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                 <span class="text-xs text-slate-500">
                   Finished reviewing this lesson?
                 </span>
                 <button
                   @click="toggleMasteredTopic(topic.id)"
                   :class="[
-                    'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2',
+                    'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2',
                     state.masteredTopics[topic.id]
                       ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                       : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm'
@@ -525,12 +545,12 @@
         </div>
 
         <!-- MODE 2: 3D FLIP FLASHCARDS -->
-        <div v-else-if="activeMode === 'flashcards'" class="max-w-2xl mx-auto space-y-6 py-2">
-          <div class="flex items-center justify-between text-xs sm:text-sm">
+        <div v-else-if="activeMode === 'flashcards'" class="max-w-2xl mx-auto space-y-5 sm:space-y-6 py-1 sm:py-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
             <span class="font-bold text-slate-600">
               Card {{ currentCardIndex + 1 }} of {{ activeDeck.length }}
             </span>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
               <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">
                 ✓ Got It: {{ cardStats.gotIt }}
               </span>
@@ -539,7 +559,7 @@
               </span>
               <button
                 @click="shuffleDeck"
-                class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition"
+                class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition"
               >
                 🔀 Shuffle
               </button>
@@ -549,80 +569,82 @@
           <!-- 3D Flip Card Container -->
           <div
             @click="isCardFlipped = !isCardFlipped"
-            class="flip-card h-72 sm:h-80 w-full cursor-pointer select-none"
+            class="flip-card min-h-[20rem] sm:min-h-[22rem] w-full cursor-pointer select-none"
           >
             <div :class="['flip-card-inner', { 'is-flipped': isCardFlipped }]">
               <!-- Front Face -->
               <div
-                class="flip-card-face bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between"
+                class="flip-card-face bg-white border-2 border-slate-200 rounded-3xl p-5 sm:p-8 shadow-md flex flex-col justify-between"
               >
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">
                     {{ currentFlashcard.tag }}
                   </span>
-                  <span class="text-xs text-slate-400 font-medium">Click card to flip ↻</span>
+                  <span class="text-[11px] sm:text-xs text-slate-400 font-medium">
+                    Tap card to flip ↻
+                  </span>
                 </div>
-                <div class="text-center my-auto px-2">
-                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                <div class="text-center my-auto px-1 sm:px-3 py-4">
+                  <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
                     {{ currentFlashcard.front }}
                   </h3>
                 </div>
-                <div class="text-center text-xs text-slate-400">
+                <div class="text-center text-[11px] sm:text-xs text-slate-400">
                   Think of the answer or example before flipping
                 </div>
               </div>
 
               <!-- Back Face -->
               <div
-                class="flip-card-face flip-card-back bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between"
+                class="flip-card-face flip-card-back bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-3xl p-5 sm:p-8 shadow-md flex flex-col justify-between overflow-y-auto"
               >
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
                     Answer &amp; Example
                   </span>
-                  <span class="text-xs text-blue-200">Click to flip back ↺</span>
+                  <span class="text-[11px] sm:text-xs text-blue-200">Tap to flip back ↺</span>
                 </div>
-                <div class="space-y-3 my-auto">
-                  <p class="text-base sm:text-lg font-bold leading-relaxed">
+                <div class="space-y-3 my-auto py-3">
+                  <p class="text-sm sm:text-lg font-bold leading-relaxed">
                     {{ currentFlashcard.back }}
                   </p>
                   <div
                     v-if="currentFlashcard.example"
-                    class="p-3 rounded-xl bg-white/10 text-xs sm:text-sm text-blue-100"
+                    class="p-3 rounded-xl bg-white/10 text-xs sm:text-sm text-blue-100 leading-relaxed"
                   >
                     <strong>Example:</strong> {{ currentFlashcard.example }}
                   </div>
                 </div>
-                <div class="text-center text-xs text-blue-200">
+                <div class="text-center text-[11px] sm:text-xs text-blue-200">
                   Rate your recall below
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Flashcard Controls -->
+          <!-- Flashcard Controls (Recall buttons first on mobile, 4-col bar on tablet/laptop) -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button
               @click="prevCard"
-              class="px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition"
+              class="order-3 sm:order-1 px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition"
             >
               ← Previous
             </button>
             <button
               @click="markCard('review')"
-              class="px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition"
+              class="order-1 sm:order-2 px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition"
             >
               ↻ Needs Review
             </button>
             <button
               @click="markCard('gotIt')"
-              class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm"
+              class="order-2 sm:order-3 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm"
             >
               ✓ Got It! (+10 XP)
             </button>
             <button
               @click="nextCard"
-              class="px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition"
+              class="order-4 sm:order-4 px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition"
             >
               Next →
             </button>
@@ -633,7 +655,7 @@
         <div v-else-if="activeMode === 'quiz'" class="max-w-3xl mx-auto">
           <div
             v-if="!quizCompleted"
-            class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6"
+            class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-5 sm:space-y-6"
           >
             <!-- Quiz Progress Header -->
             <div class="space-y-2">
@@ -660,7 +682,7 @@
               >
                 {{ currentQuizQuestion.topicTag }}
               </span>
-              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+              <h3 class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug">
                 {{ currentQuizQuestion.question }}
               </h3>
             </div>
@@ -673,7 +695,7 @@
                 @click="selectQuizOption(oIdx)"
                 :disabled="quizSelectedOption !== null"
                 :class="[
-                  'w-full p-4 rounded-xl border-2 text-left text-sm font-semibold transition flex items-center justify-between gap-3',
+                  'w-full p-3.5 sm:p-4 rounded-xl border-2 text-left text-sm font-semibold transition flex items-center justify-between gap-3',
                   quizSelectedOption === null
                     ? 'border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800'
                     : oIdx === currentQuizQuestion.answer
@@ -683,21 +705,25 @@
                     : 'border-slate-100 bg-slate-50 text-slate-400'
                 ]"
               >
-                <div class="flex items-center gap-3">
+                <div class="flex items-start sm:items-center gap-3 min-w-0">
                   <span
-                    class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0"
+                    class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0"
                   >
                     {{ ['A', 'B', 'C', 'D'][oIdx] }}
                   </span>
-                  <span>{{ option }}</span>
+                  <span class="leading-snug">{{ option }}</span>
                 </div>
-                <span v-if="quizSelectedOption !== null && oIdx === currentQuizQuestion.answer">
+                <span
+                  v-if="quizSelectedOption !== null && oIdx === currentQuizQuestion.answer"
+                  class="shrink-0"
+                >
                   ✅
                 </span>
                 <span
                   v-else-if="
                     quizSelectedOption === oIdx && oIdx !== currentQuizQuestion.answer
                   "
+                  class="shrink-0"
                 >
                   ❌
                 </span>
@@ -721,17 +747,17 @@
                     : '📘 Instant Tutor Explanation'
                 }}
               </div>
-              <p class="text-sm leading-relaxed">
+              <p class="text-xs sm:text-sm leading-relaxed">
                 {{ currentQuizQuestion.explanation }}
               </p>
             </div>
 
             <!-- Next Button -->
-            <div class="flex justify-end pt-2">
+            <div class="flex justify-end pt-1">
               <button
                 v-if="quizSelectedOption !== null"
                 @click="nextQuizQuestion"
-                class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition"
+                class="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition"
               >
                 {{
                   quizIndex + 1 < activeQuizQuestions.length
@@ -745,13 +771,13 @@
           <!-- Quiz Summary Screen -->
           <div
             v-else
-            class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6"
+            class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6"
           >
             <div class="text-center space-y-2 py-2">
               <div class="text-5xl">
                 {{ quizScore / activeQuizQuestions.length >= 0.75 ? '🏆' : '💪' }}
               </div>
-              <h2 class="text-2xl font-extrabold text-slate-900">Quiz Complete!</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Quiz Complete!</h2>
               <p class="text-sm text-slate-600">
                 You scored
                 <strong class="text-indigo-700 text-base">
@@ -767,36 +793,36 @@
               <div
                 v-for="(item, idx) in quizHistory"
                 :key="idx"
-                class="p-4 rounded-xl border text-sm space-y-1.5"
+                class="p-3.5 sm:p-4 rounded-xl border text-sm space-y-1.5"
                 :class="
                   item.isCorrect
                     ? 'bg-emerald-50/50 border-emerald-200'
                     : 'bg-rose-50/50 border-rose-200'
                 "
               >
-                <div class="flex items-start justify-between gap-2 font-bold text-slate-900">
+                <div class="flex items-start justify-between gap-2 font-bold text-slate-900 text-xs sm:text-sm">
                   <span>{{ idx + 1 }}. {{ item.question }}</span>
-                  <span>{{ item.isCorrect ? '✅' : '❌' }}</span>
+                  <span class="shrink-0">{{ item.isCorrect ? '✅' : '❌' }}</span>
                 </div>
                 <p class="text-xs text-slate-600">
                   <strong>Correct Answer:</strong> {{ item.options[item.answer] }}
                 </p>
-                <p class="text-xs text-slate-600">
+                <p class="text-xs text-slate-600 leading-relaxed">
                   <strong>Why:</strong> {{ item.explanation }}
                 </p>
               </div>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <div class="flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-3 pt-2">
               <button
                 @click="restartQuiz"
-                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition"
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition"
               >
                 ↻ Retake Quiz
               </button>
               <button
                 @click="goHome"
-                class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition"
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition"
               >
                 Back to Dashboard
               </button>
@@ -806,22 +832,22 @@
       </div>
 
       <!-- ==================== MIXED NAT CHALLENGE VIEW ==================== -->
-      <div v-else-if="activeView === 'mixed'" class="max-w-3xl mx-auto space-y-6">
-        <div class="flex items-center justify-between">
+      <div v-else-if="activeView === 'mixed'" class="max-w-3xl mx-auto space-y-5 sm:space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <button
             @click="goHome"
-            class="text-xs font-bold text-indigo-600 hover:text-indigo-800"
+            class="text-xs font-bold text-indigo-600 hover:text-indigo-800 py-1"
           >
             ← Back to Dashboard
           </button>
-          <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900">
             🎯 Mixed NAT Diagnostic Challenge
           </span>
         </div>
 
         <div
           v-if="!quizCompleted"
-          class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6"
+          class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-5 sm:space-y-6"
         >
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs font-bold text-slate-500">
@@ -844,7 +870,7 @@
             >
               {{ currentQuizQuestion.subjectName }} • {{ currentQuizQuestion.topicTag }}
             </span>
-            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+            <h3 class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug">
               {{ currentQuizQuestion.question }}
             </h3>
           </div>
@@ -856,7 +882,7 @@
               @click="selectQuizOption(oIdx)"
               :disabled="quizSelectedOption !== null"
               :class="[
-                'w-full p-4 rounded-xl border-2 text-left text-sm font-semibold transition flex items-center justify-between gap-3',
+                'w-full p-3.5 sm:p-4 rounded-xl border-2 text-left text-sm font-semibold transition flex items-center justify-between gap-3',
                 quizSelectedOption === null
                   ? 'border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800'
                   : oIdx === currentQuizQuestion.answer
@@ -866,19 +892,23 @@
                   : 'border-slate-100 bg-slate-50 text-slate-400'
               ]"
             >
-              <div class="flex items-center gap-3">
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
                 <span
-                  class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0"
+                  class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0"
                 >
                   {{ ['A', 'B', 'C', 'D'][oIdx] }}
                 </span>
-                <span>{{ option }}</span>
+                <span class="leading-snug">{{ option }}</span>
               </div>
-              <span v-if="quizSelectedOption !== null && oIdx === currentQuizQuestion.answer">
+              <span
+                v-if="quizSelectedOption !== null && oIdx === currentQuizQuestion.answer"
+                class="shrink-0"
+              >
                 ✅
               </span>
               <span
                 v-else-if="quizSelectedOption === oIdx && oIdx !== currentQuizQuestion.answer"
+                class="shrink-0"
               >
                 ❌
               </span>
@@ -896,7 +926,7 @@
                   : '📘 Step-by-Step Explanation'
               }}
             </div>
-            <p class="text-sm text-slate-200 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
               {{ currentQuizQuestion.explanation }}
             </p>
           </div>
@@ -905,7 +935,7 @@
             <button
               v-if="quizSelectedOption !== null"
               @click="nextQuizQuestion"
-              class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition"
+              class="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition"
             >
               {{
                 quizIndex + 1 < activeQuizQuestions.length
@@ -921,23 +951,23 @@
           class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6 text-center"
         >
           <div class="text-5xl">🎯</div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Mixed NAT Challenge Complete!</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Mixed NAT Challenge Complete!</h2>
           <p class="text-base text-slate-600">
             Final Score:
             <strong class="text-indigo-700">
               {{ quizScore }} / {{ activeQuizQuestions.length }}
             </strong>
           </p>
-          <div class="flex justify-center gap-3">
+          <div class="flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-3">
             <button
               @click="startMixedChallenge"
-              class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition"
+              class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition"
             >
               ↻ New Mixed Set
             </button>
             <button
               @click="goHome"
-              class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition"
+              class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition"
             >
               Back to Home
             </button>
@@ -946,12 +976,12 @@
       </div>
 
       <!-- ==================== GRADE 7 TRANSITION PLAN VIEW ==================== -->
-      <div v-else-if="activeView === 'transition'" class="space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <div v-else-if="activeView === 'transition'" class="space-y-5 sm:space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-3 sm:space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
             🌉 Bridging Elementary to Junior High School
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900">
             Unlad Aral 4-Week Jumpstart Schedule &amp; Readiness Guide
           </h1>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -961,14 +991,14 @@
           </p>
         </div>
 
-        <!-- 4-Week Schedule Grid -->
+        <!-- 4-Week Schedule Grid (1 col phone, 2 cols tablet & laptop) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             v-for="week in jumpstartWeeks"
             :key="week.week"
             class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3"
           >
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">
                 {{ week.week }}
               </span>
@@ -976,8 +1006,8 @@
                 30 mins / day
               </span>
             </div>
-            <h3 class="text-lg font-extrabold text-slate-900">{{ week.focus }}</h3>
-            <ul class="space-y-1.5 text-sm text-slate-600">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">{{ week.focus }}</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
               <li v-for="(item, i) in week.activities" :key="i" class="flex items-start gap-2">
                 <span class="text-indigo-500 font-bold">•</span>
                 <span>{{ item }}</span>
@@ -987,10 +1017,10 @@
         </div>
 
         <!-- Interactive Grade 7 Readiness Checklist -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
                 ✅ Incoming Grade 7 Student Readiness Checklist
               </h2>
               <p class="text-xs text-slate-500">
@@ -1002,7 +1032,7 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label
               v-for="item in readinessChecklist"
               :key="item.id"
@@ -1017,11 +1047,11 @@
               <input
                 type="checkbox"
                 :checked="!!state.checklist[item.id]"
-                class="mt-1 h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500"
+                class="mt-1 h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500 shrink-0"
               />
               <div>
                 <div class="text-sm font-bold text-slate-900">{{ item.title }}</div>
-                <div class="text-xs text-slate-600 mt-0.5">{{ item.desc }}</div>
+                <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">{{ item.desc }}</div>
               </div>
             </label>
           </div>
@@ -1029,10 +1059,58 @@
       </div>
     </main>
 
+    <!-- Mobile Sticky Bottom Navigation Bar (Phones < 768px) -->
+    <nav
+      class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 pb-[env(safe-area-inset-bottom)]"
+    >
+      <div class="grid grid-cols-4 h-16">
+        <button
+          @click="goHome"
+          :class="[
+            'flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition',
+            activeView === 'dashboard' ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-800'
+          ]"
+        >
+          <span class="text-base">🏠</span>
+          <span>Home</span>
+        </button>
+        <button
+          @click="openSubject(currentSubjectId, activeMode)"
+          :class="[
+            'flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition',
+            activeView === 'subject' ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-800'
+          ]"
+        >
+          <span class="text-base">📚</span>
+          <span>Subjects</span>
+        </button>
+        <button
+          @click="startMixedChallenge"
+          :class="[
+            'flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition',
+            activeView === 'mixed' ? 'text-amber-600' : 'text-slate-500 hover:text-slate-800'
+          ]"
+        >
+          <span class="text-base">🎯</span>
+          <span>Mixed NAT</span>
+        </button>
+        <button
+          @click="activeView = 'transition'"
+          :class="[
+            'flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition',
+            activeView === 'transition' ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-800'
+          ]"
+        >
+          <span class="text-base">📅</span>
+          <span>G7 Plan</span>
+        </button>
+      </div>
+    </nav>
+
     <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white mt-12">
+    <footer class="border-t border-slate-200 bg-white mt-8 sm:mt-12">
       <div
-        class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500"
+        class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left"
       >
         <div>
           <strong>Unlad Aral: Grade 7 Jumpstart Kit</strong> • Interactive Digital Prototype
@@ -1049,25 +1127,25 @@
       @click.self="showAboutModal = false"
       class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-xl space-y-4">
+      <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-7 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">
               Community Engagement Program (CEP)
             </span>
-            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
               About Unlad Aral
             </h2>
           </div>
           <button
             @click="showAboutModal = false"
-            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold"
+            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold shrink-0"
           >
             ✕
           </button>
         </div>
 
-        <p class="text-sm text-slate-600 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
           <strong>Unlad Aral</strong> is a proposed Grade 6-to-Grade 7 academic bridge initiative
           designed to address learning gaps caused by mass promotion in Philippine basic education.
           Combining a free, standardized Grades 4–6 reviewer with daily 30-minute review sessions
@@ -1085,7 +1163,7 @@
         <div class="flex justify-end pt-2">
           <button
             @click="showAboutModal = false"
-            class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm"
           >
             Close
           </button>
@@ -2212,12 +2290,14 @@ function isBadgeUnlocked(subjId) {
 // Navigation & Actions
 function goHome() {
   activeView.value = 'dashboard'
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 function openSubject(subjId, mode = 'guide') {
   currentSubjectId.value = subjId
   activeView.value = 'subject'
   switchMode(mode)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 function switchMode(mode) {
@@ -2352,6 +2432,7 @@ function startMixedChallenge() {
   activeQuizQuestions.value = pool.slice(0, 8)
   resetQuizState()
   activeView.value = 'mixed'
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 // Checklist Actions
@@ -2405,12 +2486,13 @@ function resetProgress() {
 <style>
 .flip-card {
   perspective: 1000px;
+  display: grid;
 }
 
 .flip-card-inner {
-  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
   width: 100%;
-  height: 100%;
   transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
   transform-style: preserve-3d;
 }
@@ -2420,10 +2502,8 @@ function resetProgress() {
 }
 
 .flip-card-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   width: 100%;
-  height: 100%;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
